@@ -1,16 +1,7 @@
-"""Sieve of Eratosthenes."""
-
-from __future__ import annotations
-
-
-def primes_up_to(limit: int) -> list[int]:
-    """Return all prime numbers <= limit."""
-    if limit < 2:
-        return []
-    is_prime = [True] * (limit + 1)
-    is_prime[0] = is_prime[1] = False
-    for num in range(2, int(limit**0.5) + 1):
-        if is_prime[num]:
-            for multiple in range(num * num, limit + 1, num):
-                is_prime[multiple] = False
-    return [i for i, flag in enumerate(is_prime) if flag]
+def sieve(n):
+    if n < 2: return []
+    p = [True] * (n + 1); p[0] = p[1] = False
+    for i in range(2, int(n**0.5) + 1):
+        if p[i]:
+            for j in range(i * i, n + 1, i): p[j] = False
+    return [i for i, v in enumerate(p) if v]
